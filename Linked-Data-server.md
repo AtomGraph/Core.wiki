@@ -10,6 +10,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
 * **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
 * **Dataset** as defined by [[SPARQL](#ref-sparql)]
+* **Service** as defined by [[SPARQLDESC](#ref-sparql-desc)]
 
 _Context resource_ is a resource identified by Request-URI and contained in the dataset of the server. It may be non-existent, in case the dataset contains no resource identified by Request-URI.
 
@@ -37,9 +38,9 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 2.2.3 If the entity included with the request is invalid in respect to its RDF media type, server MUST return **400 Bad Request** response.
 
-2.2.3 The request RDF entity may include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
+2.2.4 The request RDF entity may include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
 
-2.2.4 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
+2.2.5 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.3 PUT
 
@@ -49,7 +50,7 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## 2.5 PATCH
 
-3 Resource templates
+# 3 Resource templates
 
 # References
 
@@ -59,5 +60,7 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
   <dt><a id="ref-sparql">[SPARQL]</a></dt>
   <dd>bb</dd>
   <dt><a id="ref-http">[HTTP]</a></dt>
-  <dd>http://www.w3.org/Protocols/rfc2616/rfc2616.html</dd>
+  <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">http://www.w3.org/Protocols/rfc2616/rfc2616.html</a></dd>
+  <dt><a id="ref-sparql-desc">[SPARQLDESC]</a></dt>
+  <dd><a href="http://www.w3.org/TR/sparql11-service-description/">http://www.w3.org/TR/sparql11-service-description/</a></dd>
 </dl>
