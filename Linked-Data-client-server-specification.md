@@ -58,9 +58,11 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## Resource templates
 
-If the RDF dataset of the server provides SPARQL service, resource templates MAY be used to implement the server. _Resource template_ is a combination of templates of both components that define resource mapping:
+If the RDF dataset of the server provides SPARQL service, resource templates MAY be used to implement the server. _Resource template_ is a combination of templates of both components that define resource-to-representation mapping:
 * URI reference, in the form of URI templates [[URITEMP](#ref-uri-templates)]
 * description, in the form of SPARQL query templates [[SPIN](#ref-spin)]
+
+Resource templates allow configuration of RDF descriptions for a class of resources by linking a class of SPARQL queries that generate the descriptions to a class of URI references that identify the resources.
 
 Namespace prefixes used in this section:
 ```
@@ -68,10 +70,12 @@ Namespace prefixes used in this section:
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lda: <http://purl.org/linked-data/api/vocab#> .
 @prefix sp: <http://spinrdf.org/sp#> .
 @prefix spin: <http://spinrdf.org/spin#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 ```
-Templates can be defined in an ontology using OWL restrictions [[OWL](#ref-owl)] and SPIN vocabulary [[SPIN](#ref-spin)]:
+Templates can be defined in an ontology using OWL restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]:
 ```
 :Resource a owl:Class ;
     rdfs:subClassOf foaf:Document ,
@@ -86,11 +90,17 @@ Templates can be defined in an ontology using OWL restrictions [[OWL](#ref-owl)]
         sp:text """DESCRIBE ?this"""^^xsd:string ] .
 ```
 
+Arguments
+
+## Processing model
+
 # References
 
 <dl>
   <dt><a id="ref-http">[HTTP]</a></dt>
   <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">Hypertext Transfer Protocol -- HTTP/1.1</a></dd>
+  <dt><a id="ref-linked-data-api">[LDA]</a></dt>
+  <dd><a href="https://code.google.com/p/linked-data-api/wiki/API_Vocabulary">Vocabulary & Configuration</a></dd>
   <dt><a id="ref-media-types">[MEDIATYPES]</a></dt>
   <dd><a href="http://www.w3.org/2008/01/rdf-media-types">Media Types Issues for Text RDF Formats</a></dd>
   <dt><a id="ref-owl">[OWL]</a></dt>
