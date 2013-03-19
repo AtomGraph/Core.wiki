@@ -9,7 +9,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 * **Content negotiation** as defined by [[HTTP](#ref-http)]
 * **RDF media type** as defined by [[Media types](#ref-media-types)]
 * **Request-URI** as defined by [[HTTP](#ref-http)]
-* **Resource** as defined by both [[RDF](#ref-rdf-sem) and [HTTP](#ref-http)]
+* **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
 * **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
 * **Dataset** as defined by [[SPARQL](#ref-sparql)]
 
