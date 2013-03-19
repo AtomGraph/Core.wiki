@@ -18,7 +18,7 @@ _Internal resource_ is a resource that is defined by the authority of the server
 
 _RDF representation_ is representation of resource serialized using one of RDF media types.
 
-# 2 HTTP method definitions
+# 2 Server
 
 This document overrides standard HTTP semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
 
@@ -54,11 +54,15 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## 2.5 PATCH
 
-# 3 Resource templates
+# 3 Client 
 
-If the RDF dataset of the server provides SPARQL service, resource templates MAY be used to implement the server. _Resource template_ is a combination of templates of all components that define resource mapping:
+## Resource templates
+
+If the RDF dataset of the server provides SPARQL service, resource templates MAY be used to implement the server. _Resource template_ is a combination of templates of both components that define resource mapping:
 * URI reference, in the form of URI templates [[URITEMP](#ref-uri-templates)]
 * description, in the form of SPARQL query templates [[SPIN](#ref-spin)]
+
+
 
 # References
 
@@ -67,6 +71,9 @@ If the RDF dataset of the server provides SPARQL service, resource templates MAY
   <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">Hypertext Transfer Protocol -- HTTP/1.1</a></dd>
   <dt><a id="ref-media-types">[MEDIATYPES]</a></dt>
   <dd><a href="http://www.w3.org/2008/01/rdf-media-types">Media Types Issues for Text RDF Formats</a></dd>
+  <dt><a id="ref-owl">[OWL]</a></dt>
+  <dd><a href="http://www.w3.org/TR/2004/REC-owl-features-20040210/">OWL Web Ontology Language
+Overview</a></dd>
   <dt><a id="ref-rdf">[RDF]</dt>
   <dd><a href="http://www.w3.org/TR/rdf-mt/">RDF Semantics</a></dd>
   <dt><a id="ref-sparql">[SPARQL]</a></dt>
