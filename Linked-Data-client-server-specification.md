@@ -66,9 +66,7 @@ Resource templates allow configuration of RDF descriptions for a class of resour
 
 URI templates are relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the relative request URI, which is obtained by relativizing Request-URI against the base URI of the server. The query string _is_ included, as it is significant in resource identification.
 
-SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call.
-
-Following the convention of SPIN, `?this` variable has a special meaning: it always represents the context resource, and its value is always bound to the absolute Request-URI.
+SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it always represents the context resource, and its value is always bound to the absolute Request-URI.
 
 Resource templates can be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines the catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
 ```
