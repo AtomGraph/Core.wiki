@@ -70,7 +70,7 @@ URI templates are relative, and thus independent of the host of the server (or c
 
 SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it always represents the context resource, and its value is always bound to the absolute Request-URI.
 
-Resource templates can be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines the catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
+Resource templates can be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines a catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
 ```
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
