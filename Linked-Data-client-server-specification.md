@@ -64,7 +64,13 @@ If the RDF dataset of the server provides SPARQL service, resource templates MAY
 
 Resource templates allow configuration of RDF descriptions for a class of resources by linking a class of SPARQL queries that generate the descriptions to a class of URI references that identify the resources.
 
-Namespace prefixes used in this section:
+URI templates are relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the relative request URI, which is obtained by relativizing Request-URI against the base URI of the server. The query string _is_ included, as it is significant in resource identification.
+
+SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call.
+
+Following the convention of SPIN, `?this` variable has a special meaning: it always represents the context resource, and its value is always bound to the absolute Request-URI.
+
+Resource templates can be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines the catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
 ```
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -74,9 +80,7 @@ Namespace prefixes used in this section:
 @prefix sp: <http://spinrdf.org/sp#> .
 @prefix spin: <http://spinrdf.org/spin#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-```
-Templates can be defined in an ontology using OWL restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]:
-```
+
 :Resource a owl:Class ;
     rdfs:subClassOf foaf:Document ,
 	[ a owl:Restriction ;
@@ -89,8 +93,6 @@ Templates can be defined in an ontology using OWL restrictions [[OWL](#ref-owl)]
     spin:body [ a sp:Describe ;
         sp:text """DESCRIBE ?this"""^^xsd:string ] .
 ```
-
-Arguments
 
 ## Processing model
 
@@ -113,7 +115,7 @@ Overview</a></dd>
   <dt><a id="ref-sparql-desc">[SPARQLDESC]</a></dt>
   <dd><a href="http://www.w3.org/TR/sparql11-service-description/">SPARQL 1.1 Service Description</a></dd>
   <dt><a id="ref-spin">[SPIN]</a></dt>
-  <dd><a href="http://spinrdf.org/spin.html#spin-templates">SPIN - Modeling Vocabulary</a></dd>
+  <dd><a href="http://spinrdf.org/spin.html">SPIN - Modeling Vocabulary</a></dd>
   <dt><a id="ref-uri-templates">[URITEMP]</a></dt>
   <dd><a href="http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html">The @Path Annotation and URI Path Templates</a></dd>
 </dl>
