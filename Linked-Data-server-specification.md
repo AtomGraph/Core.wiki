@@ -5,7 +5,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 * **Server** as defined by [[HTTP](#ref-http)]
 * **Request** as defined by [[HTTP](#ref-http)]
 * **Content negotiation** as defined by [[HTTP](#ref-http)]
-* **RDF media type** as defined by [[Media types](#ref-media-types)]
+* **RDF media type** as defined by [[MEDIATYPES](#ref-media-types)]
 * **Request-URI** as defined by [[HTTP](#ref-http)]
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
 * **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
@@ -57,19 +57,24 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 # 3 Resource templates
 
 If the RDF dataset of the server provides SPARQL service, resource templates MAY be used to implement the server. _Resource template_ is a combination of templates of all components that define resource mapping:
-* URI, in the form of URI templates [[URITEMP](#ref-uri-templates)]
+* URI reference, in the form of URI templates [[URITEMP](#ref-uri-templates)]
+* description, in the form of SPARQL query templates [[SPIN](#ref-spin)]
 
 # References
 
 <dl>
-  <dt><a id="ref-rdf">[RDF]</dt>
-  <dd>aa</dd>
-  <dt><a id="ref-sparql">[SPARQL]</a></dt>
-  <dd>bb</dd>
   <dt><a id="ref-http">[HTTP]</a></dt>
   <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">Hypertext Transfer Protocol -- HTTP/1.1</a></dd>
+  <dt><a id="ref-media-types">[MEDIATYPES]</a></dt>
+  <dd><a href="http://www.w3.org/2008/01/rdf-media-types">Media Types Issues for Text RDF Formats</a></dd>
+  <dt><a id="ref-rdf">[RDF]</dt>
+  <dd><a href="http://www.w3.org/TR/rdf-mt/">RDF Semantics</a></dd>
+  <dt><a id="ref-sparql">[SPARQL]</a></dt>
+  <dd><a href="http://www.w3.org/TR/sparql11-query/">SPARQL 1.1 Query Language</a></dd>
   <dt><a id="ref-sparql-desc">[SPARQLDESC]</a></dt>
   <dd><a href="http://www.w3.org/TR/sparql11-service-description/">SPARQL 1.1 Service Description</a></dd>
+  <dt><a id="ref-spin">[SPIN]</a></dt>
+  <dd><a href="http://spinrdf.org/spin.html#spin-templates">SPIN - Modeling Vocabulary</a></dd>
   <dt><a id="ref-uri-templates">[URITEMP]</a></dt>
   <dd><a href="http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html">The @Path Annotation and URI Path Templates</a></dd>
 </dl>
