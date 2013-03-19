@@ -2,15 +2,15 @@ This document describes the use of HTTP for accessing, updating, creating and de
 
 # 1 Terminology
 
-* **Server** as defined by [[HTTP](#ref-http)]
+* **Client** and **Server** as defined by [[HTTP](#ref-http)]
 * **Request** as defined by [[HTTP](#ref-http)]
 * **Content negotiation** as defined by [[HTTP](#ref-http)]
-* **RDF media type** as defined by [[MEDIATYPES](#ref-media-types)]
 * **Request-URI** as defined by [[HTTP](#ref-http)]
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
 * **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
 * **Dataset** as defined by [[SPARQL](#ref-sparql)]
 * **Service** as defined by [[SPARQLDESC](#ref-sparql-desc)]
+* **RDF media type** as defined by [[MEDIATYPES](#ref-media-types)]
 
 _Context resource_ is a resource identified by Request-URI and contained in the dataset of the server. It may be non-existent, in case the dataset contains no resource identified by Request-URI.
 
@@ -62,7 +62,29 @@ If the RDF dataset of the server provides SPARQL service, resource templates MAY
 * URI reference, in the form of URI templates [[URITEMP](#ref-uri-templates)]
 * description, in the form of SPARQL query templates [[SPIN](#ref-spin)]
 
+Namespace prefixes used in this section:
+```
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sp: <http://spinrdf.org/sp#> .
+@prefix spin: <http://spinrdf.org/spin#> .
+```
+Templates can be defined in an ontology using OWL restrictions [[OWL](#ref-owl)] and SPIN vocabulary [[SPIN](#ref-spin)]:
+```
+:Resource a owl:Class ;
+    rdfs:subClassOf foaf:Document ,
+	[ a owl:Restriction ;
+		owl:onProperty lda:uriTemplate ;
+		owl:hasValue "/{path: .*}"
+	] ;
+    spin:constraint [ a :DescribeTemplate ] .
 
+:DescribeTemplate a spin:Template ;
+    spin:body [ a sp:Describe ;
+        sp:text """DESCRIBE ?this"""^^xsd:string ] .
+```
 
 # References
 
