@@ -1,17 +1,17 @@
-# 1. Introduction
+# 1 Introduction
 
 This document describes the use of HTTP for accessing, updating, creating and deleting resources from servers that expose their resources as Linked Data.
 
-# 2. Terminology
+# 2 Terminology
 
-* **Server** as defined by [HTTP](#ref-http)
-* **Request** as defined by [HTTP](#ref-http)
-* **Content negotiation** as defined by [HTTP](#ref-http)
-* **RDF media type** as defined by [Media types](#ref-media-types)
-* **Request-URI** as defined by [HTTP](#ref-http)
-* **Resource** as defined by both [RDF](#ref-rdf-sem) and [HTTP](#ref-http)
-* **Description** of resource as defined by [SPARQL](#ref-sparql), often result of `DESCRIBE` query
-* **Dataset** as defined by [SPARQL](#ref-sparql)
+* **Server** as defined by [[HTTP](#ref-http)]
+* **Request** as defined by [[HTTP](#ref-http)]
+* **Content negotiation** as defined by [[HTTP](#ref-http)]
+* **RDF media type** as defined by [[Media types](#ref-media-types)]
+* **Request-URI** as defined by [[HTTP](#ref-http)]
+* **Resource** as defined by both [[RDF](#ref-rdf-sem) and [HTTP](#ref-http)]
+* **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
+* **Dataset** as defined by [[SPARQL](#ref-sparql)]
 
 _Context resource_ is a resource identified by Request-URI and contained in the dataset of the server. It may be non-existent, in case the dataset contains no resource identified by Request-URI.
 
@@ -19,7 +19,7 @@ _Internal resource_ is a resource that is defined by the authority of the server
 
 _RDF representation_ is representation of resource serialized using one of RDF media types.
 
-# 3. HTTP operations
+# 3 HTTP operations
 
 Server MUST have only one RDF dataset. At least one RDF media type MUST be supported by the server.
 
@@ -52,6 +52,11 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 # References
 
-[RDF]
-[SPARQL]
-[HTTP] http://www.w3.org/Protocols/rfc2616/rfc2616.html
+<dl>
+  <dt><a id="ref-rdf">[RDF]</dt>
+  <dd>aa</dd>
+  <dt><a id="ref-sparql">[SPARQL]</a></dt>
+  <dd>bb</dd>
+  <dt><a id="ref-http">[HTTP]</a></dt>
+  <dd>http://www.w3.org/Protocols/rfc2616/rfc2616.html</dd>
+</dl>
