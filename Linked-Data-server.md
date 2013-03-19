@@ -1,8 +1,6 @@
-# 1 Introduction
+This document describes the use of HTTP for accessing, updating, creating and deleting resources from servers that expose their resources as Linked Data [[Linked Data](#ref-linked-data)].
 
-This document describes the use of HTTP for accessing, updating, creating and deleting resources from servers that expose their resources as Linked Data.
-
-# 2 Terminology
+# 1 Terminology
 
 * **Server** as defined by [[HTTP](#ref-http)]
 * **Request** as defined by [[HTTP](#ref-http)]
@@ -19,36 +17,39 @@ _Internal resource_ is a resource that is defined by the authority of the server
 
 _RDF representation_ is representation of resource serialized using one of RDF media types.
 
-# 3 HTTP operations
+# 2 HTTP operations
 
 Server MUST have only one RDF dataset. At least one RDF media type MUST be supported by the server.
 
-## 3.1 GET
+## 2.1 GET
 
-3.1.1 If context resource exists, server MUST return RDF representation of context resource description, using content negotiation to select the most appropriate one, and **200 OK** status code.
+2.1.1 If context resource exists, server MUST return RDF representation of context resource description, using content negotiation to select the most appropriate one, and **200 OK** status code.
 
-3.1.2 If there are multiple matching variants of the representation, server MUST return **text/turtle** representation.
+2.1.2 If there are multiple matching variants of the representation, server MUST return **text/turtle** representation.
 
-3.1.3 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
+2.1.3 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
 
-## 3.2 POST
+## 2.2 POST
 
-3.2.1 If context resource exists, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **200 OK** response. Request-URI has no significance in this operation.
+2.2.1 If context resource exists, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **200 OK** response. Request-URI has no significance in this operation.
 
-3.2.2 If the entity included with the request is not of one of the RDF media types, or is invalid in respect to its RDF media type, server MUST return **400 Bad Request** response.
+2.2.2 If the entity included with the request does not use one of the supported RDF media types, server MUST return **406 Not Acceptable** response.
 
-3.2.3 The request RDF entity may include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
+2.2.3 If the entity included with the request is invalid in respect to its RDF media type, server MUST return **400 Bad Request** response.
 
-3.2.4 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
+2.2.3 The request RDF entity may include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
 
-## 3.3 PUT
+2.2.4 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
 
-3.3.1 
+## 2.3 PUT
 
-## 3.4 DELETE
+2.3.1 
 
-## 3.5 PATCH
+## 2.4 DELETE
 
+## 2.5 PATCH
+
+3 Resource templates
 
 # References
 
