@@ -18,7 +18,9 @@ _Internal resource_ is a resource that is defined by the authority of the server
 
 _RDF representation_ is representation of resource serialized using one of RDF media types.
 
-# 2 HTTP operations
+# 2 HTTP method definitions
+
+This document overrides standard HTTP semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
 
 Server MUST have only one RDF dataset. At least one RDF media type MUST be supported by the server.
 
@@ -48,9 +50,14 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## 2.4 DELETE
 
+2.4.1 Description of context
+
 ## 2.5 PATCH
 
 # 3 Resource templates
+
+If the RDF dataset of the server provides SPARQL service, resource templates MAY be used to implement the server. _Resource template_ is a combination of templates of all components that define resource mapping:
+* URI, in the form of URI templates [[URITEMP](#ref-uri-templates)]
 
 # References
 
@@ -60,7 +67,9 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
   <dt><a id="ref-sparql">[SPARQL]</a></dt>
   <dd>bb</dd>
   <dt><a id="ref-http">[HTTP]</a></dt>
-  <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">http://www.w3.org/Protocols/rfc2616/rfc2616.html</a></dd>
+  <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">Hypertext Transfer Protocol -- HTTP/1.1</a></dd>
   <dt><a id="ref-sparql-desc">[SPARQLDESC]</a></dt>
-  <dd><a href="http://www.w3.org/TR/sparql11-service-description/">http://www.w3.org/TR/sparql11-service-description/</a></dd>
+  <dd><a href="http://www.w3.org/TR/sparql11-service-description/">SPARQL 1.1 Service Description</a></dd>
+  <dt><a id="ref-uri-templates">[URITEMP]</a></dt>
+  <dd><a href="http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html">The @Path Annotation and URI Path Templates</a></dd>
 </dl>
