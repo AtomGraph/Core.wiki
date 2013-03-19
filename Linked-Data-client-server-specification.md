@@ -56,9 +56,9 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 # 3 Client 
 
-## Resource templates
-
 If the Linked Data server provides SPARQL service, resource templates MAY be used by the client to override default RDF representations of resources sent by the server and/or construct virtual resources on-the-fly.
+
+## Resource templates
 
 _Resource template_ is a combination of templates of both components that define Linked Data resource:
 * URI reference, in the form of URI templates [[URITEMP](#ref-uri-templates)]
