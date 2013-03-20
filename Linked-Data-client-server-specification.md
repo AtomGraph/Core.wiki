@@ -2,11 +2,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 
 # 1 Terminology
 
-* **Client** and **Server** as defined by [[HTTP](#ref-http)]
-* **Request** as defined by [[HTTP](#ref-http)]
-* **Content negotiation** as defined by [[HTTP](#ref-http)]
-* **Entity** as defined by [[HTTP](#ref-http)]
-* **Request-URI** as defined by [[HTTP](#ref-http)]
+* **Client**, **Server**, **Request**, **Content negotiation**, **Entity**, **Request-URI** as defined by [[HTTP](#ref-http)]
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
 * **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
 * **Dataset** as defined by [[SPARQL](#ref-sparql)]
