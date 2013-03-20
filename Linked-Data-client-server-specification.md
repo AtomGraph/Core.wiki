@@ -4,8 +4,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 
 * **Client**, **Server**, **Request**, **Response**, **Content negotiation**, **Variant**, **Entity**, **Request-URI** as defined by [[HTTP](#ref-http)]
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
-* **Description** of resource as defined by [[SPARQL](#ref-sparql)]
-* **Dataset** as defined by [[SPARQL](#ref-sparql)]
+* **Description** of resource and **Dataset** as defined by [[SPARQL](#ref-sparql)]
 * **Service** as defined by [[SPARQLDESC](#ref-sparql-desc)]
 * **RDF media type** as defined by [[MEDIATYPES](#ref-media-types)]
 
