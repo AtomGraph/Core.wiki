@@ -2,9 +2,9 @@ This document describes the use of HTTP for accessing, updating, creating and de
 
 # 1 Terminology
 
-* **Client**, **Server**, **Request**, **Content negotiation**, **Entity**, **Request-URI** as defined by [[HTTP](#ref-http)]
+* **Client**, **Server**, **Request**, **Response**, **Content negotiation**, **Variant**, **Entity**, **Request-URI** as defined by [[HTTP](#ref-http)]
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
-* **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
+* **Description** of resource as defined by [[SPARQL](#ref-sparql)]
 * **Dataset** as defined by [[SPARQL](#ref-sparql)]
 * **Service** as defined by [[SPARQLDESC](#ref-sparql-desc)]
 * **RDF media type** as defined by [[MEDIATYPES](#ref-media-types)]
@@ -17,7 +17,7 @@ _RDF representation_ is representation of resource serialized using one of RDF m
 
 # 2 HTTP method definitions
 
-This document overrides standard HTTP semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
+This section overrides standard HTTP method semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
 
 Server MUST have only one RDF dataset. At least one RDF media type MUST be supported by the server.
 
@@ -47,9 +47,9 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## 2.3 PUT
 
-2.3.1 If the context resource exists, server MUST replace its description with the RDF request entity.
+2.3.1 If the context resource exists, server MUST replace its description (by removing the current description from the dataset and appending the RDF entity included with the request to the dataset by performing merge operation [RDF]) and return **200 OK** response.
 
-2.3.2 If the context resource does not exist, 
+2.3.2 If the context resource does not exist, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **201 Created** response.
 
 2.3.3 If the entity included with the request does not use one of the supported RDF media types, server MUST return **406 Not Acceptable** response.
 
@@ -57,15 +57,23 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 2.3.5 The RDF entity included with the request MUST NOT include relative URIs. Request-URI has no significance in the merge operation. Clients can operate on operate on URIs relative to the Request-URI, but need to resolve them before the request.
 
-2.6.6 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
+2.6.6 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the RDF request entity before performing the merge.
 
 ## 2.4 DELETE
 
-2.4.1 Description of context
+2.4.1 If context resource exists, server MUST remove its description from the RDF dataset and return **204 No Content** response.
+
+2.4.2 If context resource does not exist, server MUST return **404 Not Found** response.
 
 ## 2.5 PATCH
 
-# 3 Client 
+# 3 SPARQL service
+
+## 3.1 If server's RDF dataset has SPARQL service capability, server SHOULD provide SPARQL endpoint access to its dataset conforming to SPARQL Protocol [[SPARQLPROT](#ref-sparql-protocol)].
+
+## 3.2 If server's RDF dataset has SPARQL service capability, the default RDF description of context resource SHOULD be produced using `DESCRIBE` SPARQL query.
+
+# 4 Client 
 
 If the Linked Data server provides SPARQL service, resource templates MAY be used by the client to override default RDF representations of resources sent by the server and/or construct virtual resources on-the-fly.
 
@@ -81,7 +89,7 @@ URI templates are relative, and thus independent of the host of the server (or c
 
 SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it always represents the context resource, and its value is always bound to the absolute Request-URI.
 
-Resource templates can be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines a catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
+Resource templates SHOULD be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines a catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
 ```
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -125,6 +133,8 @@ Overview</a></dd>
   <dd><a href="http://www.w3.org/TR/sparql11-query/">SPARQL 1.1 Query Language</a></dd>
   <dt><a id="ref-sparql-desc">[SPARQLDESC]</a></dt>
   <dd><a href="http://www.w3.org/TR/sparql11-service-description/">SPARQL 1.1 Service Description</a></dd>
+  <dt><a id="ref-sparql-protocol">[SPARQLPROT]</a></dt>
+  <dd><a href="http://www.w3.org/TR/rdf-sparql-protocol/">SPARQL Protocol for RDF</a></dd>
   <dt><a id="ref-spin">[SPIN]</a></dt>
   <dd><a href="http://spinrdf.org/spin.html">SPIN - Modeling Vocabulary</a></dd>
   <dt><a id="ref-uri-templates">[URITEMP]</a></dt>
