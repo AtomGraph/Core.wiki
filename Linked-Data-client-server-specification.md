@@ -12,13 +12,13 @@ _Context resource_ is a resource identified by Request-URI and contained in the 
 
 _External resource_ is a resource that is contained in the dataset of the server but is defined by external authority, i.e. the host component of its URI reference is not equal to the host of the server. External resource will never be identified by Request-URI, i.e. the classes of context resources and external resources are disjoint on a given server. However, external resources on one server may be context resources on another server.
 
-_RDF representation_ is representation of resource serialized using one of RDF media types.
+_RDF representation_ is a representation of resource serialized using one of RDF media types.
 
 # 2 HTTP method definitions
 
 This section overrides standard HTTP method semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
 
-Server MUST have only one RDF dataset (but one dataset MAY have multiple servers). At least one RDF media type MUST be supported by the server.
+Server MUST have only one dataset (but one dataset MAY have multiple servers). At least one RDF media type MUST be supported by the server.
 
 ## 2.1 GET
 
@@ -60,7 +60,7 @@ Server MUST have only one RDF dataset (but one dataset MAY have multiple servers
 
 ## 2.4 DELETE
 
-2.4.1 If context resource exists, server MUST remove its description from the RDF dataset and return **204 No Content** response.
+2.4.1 If context resource exists, server MUST remove its description from the dataset and return **204 No Content** response.
 
 2.4.2 If context resource does not exist, server MUST return **404 Not Found** response.
 
@@ -70,9 +70,9 @@ Server MUST have only one RDF dataset (but one dataset MAY have multiple servers
 
 # 3 SPARQL service
 
-3.1 If server's RDF dataset has SPARQL service capability, server SHOULD provide SPARQL endpoint access to its dataset conforming to SPARQL Protocol [[SPARQLPROT](#ref-sparql-protocol)].
+3.1 If server's dataset has SPARQL service capability, server SHOULD provide SPARQL endpoint access to its dataset conforming to SPARQL Protocol [[SPARQLPROT](#ref-sparql-protocol)].
 
-3.2 If server's RDF dataset has SPARQL service capability, the default RDF description of context resource SHOULD be produced using `DESCRIBE` SPARQL query.
+3.2 If server's dataset has SPARQL service capability, the default RDF description of context resource SHOULD be produced using `DESCRIBE` SPARQL query.
 
 # 4 Client 
 
@@ -132,6 +132,9 @@ Resource templates SHOULD be defined in an ontology using OWL class restrictions
 Overview</a></dd>
   <dt><a id="ref-rdf">[RDF]</dt>
   <dd><a href="http://www.w3.org/TR/rdf-mt/">RDF Semantics</a></dd>
+  <dt><a id="ref-rest">[REST]</dt>
+  <dd><a href="http://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm">Architectural Styles and
+the Design of Network-based Software Architectures</a></dd>
   <dt><a id="ref-sparql">[SPARQL]</a></dt>
   <dd><a href="http://www.w3.org/TR/sparql11-query/">SPARQL 1.1 Query Language</a></dd>
   <dt><a id="ref-sparql-desc">[SPARQLDESC]</a></dt>
