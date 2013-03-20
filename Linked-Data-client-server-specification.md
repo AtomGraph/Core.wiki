@@ -11,7 +11,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 
 _Context resource_ is a resource identified by Request-URI and contained in the dataset of the server. It may be non-existent, in case the dataset contains no resource identified by Request-URI.
 
-_External resource_ is a resource that is contained in the dataset of the server but is defined by external authority, i.e. the host component of its URI reference is not equal to the host of the server. External resource will never be identified by Request-URI, i.e. the classes of context resources and external resources are disjoint on a given server.
+_External resource_ is a resource that is contained in the dataset of the server but is defined by external authority, i.e. the host component of its URI reference is not equal to the host of the server. External resource will never be identified by Request-URI, i.e. the classes of context resources and external resources are disjoint on a given server. However, external resources on one server may be context resources on another server.
 
 _RDF representation_ is representation of resource serialized using one of RDF media types.
 
@@ -19,7 +19,7 @@ _RDF representation_ is representation of resource serialized using one of RDF m
 
 This section overrides standard HTTP method semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
 
-Server MUST have only one RDF dataset. At least one RDF media type MUST be supported by the server.
+Server MUST have only one RDF dataset (but one dataset MAY have multiple servers). At least one RDF media type MUST be supported by the server.
 
 ## 2.1 GET
 
@@ -33,7 +33,7 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## 2.2 POST
 
-2.2.1 If context resource exists, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **200 OK** response.
+2.2.1 If context resource exists, server MUST append the RDF entity included with the request to the dataset by performing merge operation [[RDF](#ref-rdf)] and return **200 OK** response.
 
 2.2.2 If the entity included with the request does not use one of the supported RDF media types, server MUST return **406 Not Acceptable** response.
 
@@ -47,7 +47,7 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## 2.3 PUT
 
-2.3.1 If the context resource exists, server MUST replace its description (by removing the current description from the dataset and appending the RDF entity included with the request to the dataset by performing merge operation [RDF]) and return **200 OK** response.
+2.3.1 If the context resource exists, server MUST replace its description (by removing the current description from the dataset and appending the RDF entity included with the request to the dataset by performing merge operation [[RDF](#ref-rdf)]) and return **200 OK** response.
 
 2.3.2 If the context resource does not exist, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **201 Created** response.
 
@@ -67,11 +67,13 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 ## 2.5 PATCH
 
+2.5.1 SPARQL Update `INSERT`/`DELETE`
+
 # 3 SPARQL service
 
-## 3.1 If server's RDF dataset has SPARQL service capability, server SHOULD provide SPARQL endpoint access to its dataset conforming to SPARQL Protocol [[SPARQLPROT](#ref-sparql-protocol)].
+3.1 If server's RDF dataset has SPARQL service capability, server SHOULD provide SPARQL endpoint access to its dataset conforming to SPARQL Protocol [[SPARQLPROT](#ref-sparql-protocol)].
 
-## 3.2 If server's RDF dataset has SPARQL service capability, the default RDF description of context resource SHOULD be produced using `DESCRIBE` SPARQL query.
+3.2 If server's RDF dataset has SPARQL service capability, the default RDF description of context resource SHOULD be produced using `DESCRIBE` SPARQL query.
 
 # 4 Client 
 
@@ -120,6 +122,8 @@ Resource templates SHOULD be defined in an ontology using OWL class restrictions
 <dl>
   <dt><a id="ref-http">[HTTP]</a></dt>
   <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">Hypertext Transfer Protocol -- HTTP/1.1</a></dd>
+  <dt><a id="ref-linked-data">[LINKEDDATA]</a></dt>
+  <dd><a href="http://www.w3.org/DesignIssues/LinkedData.html">Linked Data</a></dd>
   <dt><a id="ref-linked-data-api">[LDA]</a></dt>
   <dd><a href="https://code.google.com/p/linked-data-api/wiki/API_Vocabulary">Vocabulary & Configuration</a></dd>
   <dt><a id="ref-media-types">[MEDIATYPES]</a></dt>
