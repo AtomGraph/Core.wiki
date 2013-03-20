@@ -76,7 +76,7 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 # 4 Service processor
 
-Linked Data _service processor_ is a non-transparent HTTP proxy application that extends functionality of Linked Data server and provides added service to the user agent, such as custom RDF representations of origin server resources, pagination etc. It functions by transforming Linked Data request into Linked Data response. The transformation is achieved by a SPARQL service and a set of resource template rules.
+Linked Data _service processor_ is a non-transparent HTTP proxy application that extends functionality of Linked Data [server](#2-server) and provides added service to the user agent, such as custom RDF representations of origin server resources, pagination etc. It functions by transforming Linked Data request into Linked Data response. The transformation is achieved by a SPARQL service and a set of resource template rules.
 
 _Sitemap_ is an ontology containing OWL resource template rules.
 
