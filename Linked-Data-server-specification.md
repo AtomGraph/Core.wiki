@@ -44,7 +44,7 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 2.2.5 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
 
-2.2.5 If the context resource does not exist in the dataset (its description is empty), server MUST return **404 Not Found** response.
+2.2.6 If the context resource does not exist in the dataset (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.3 PUT
 
@@ -58,7 +58,7 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 2.3.5 The RDF entity included with the request MUST NOT include relative URIs. Request-URI has no significance in the merge operation. Clients can operate on operate on URIs relative to the Request-URI, but need to resolve them before the request.
 
-2.6.6 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the RDF request entity before performing the merge.
+2.3.6 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the RDF request entity before performing the merge.
 
 ## 2.4 DELETE
 
