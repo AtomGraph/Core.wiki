@@ -82,7 +82,7 @@ Linked Data _service processor_ is a non-transparent HTTP proxy application that
 
 The transformation is initiated by a request as defined in HTTP method definitions. This section overrides the Linked Data server HTTP method semantics with minimal service processor semantics. Linked Data service processors MUST conform to the Linked Data server specification and use its semantics and method definitions, unless otherwise specified in this section.
 
-_Sitemap ontology_ is an ontology containing OWL resource template rules. Service processor MUST have only one active sitemap ontology.
+_Sitemap ontology_ is an ontology containing OWL resource template rules. Service processor MUST have only one active sitemap ontology. Service-specific sitemap ontologies can be (remotely) loaded, shared, and extended by processors.
 
 ## 4.1 Resource templates
 
