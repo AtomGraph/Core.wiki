@@ -78,6 +78,8 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 If the Linked Data server provides SPARQL service, resource templates MAY be used by the client to override default RDF representations of resources sent by the server and/or construct virtual resources on-the-fly.
 
+In principle, servers could also use resource templates, or clients implementing resource templates could function as servers, but this should be avoided as it violates the stateless server constraint [[REST](#ref-rest)].
+
 ## Resource templates
 
 _Resource template_ is a combination of templates of both components that define Linked Data resource:
