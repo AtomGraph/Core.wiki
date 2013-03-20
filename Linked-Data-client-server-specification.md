@@ -2,7 +2,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 
 # 1 Terminology
 
-* **Client**, **Server**, **Request**, **Response**, **Content negotiation**, **Variant**, **Entity**, **Request-URI** as defined by [[HTTP](#ref-http)]
+* **Client**, **Server**, **Proxy**, **Origin server**, **User agent**, **Request**, **Response**, **Content negotiation**, **Variant**, **Entity**, **Request-URI** as defined by [[HTTP](#ref-http)]
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
 * **Description** of resource and **Dataset** as defined by [[SPARQL](#ref-sparql)]
 * **Service** as defined by [[SPARQLDESC](#ref-sparql-desc)]
@@ -14,9 +14,9 @@ _External resource_ is a resource that is contained in the dataset of the server
 
 _RDF representation_ is a representation of resource serialized using one of RDF media types.
 
-# 2 HTTP method definitions
+# 2 Server HTTP method definitions
 
-This section overrides standard HTTP method semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
+This section overrides standard HTTP method semantics with minimal Linked Data semantics based on the RDF data model. Linked Data servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
 
 Server MUST have only one dataset (but one dataset MAY have multiple servers). At least one RDF media type MUST be supported by the server.
 
@@ -74,23 +74,21 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 3.2 If server's dataset has SPARQL service capability, the default RDF description of context resource SHOULD be produced using `DESCRIBE` SPARQL query.
 
-# 4 Client 
+# 4 Service processor
 
-If the Linked Data server provides SPARQL service, resource templates MAY be used by the client to override default RDF representations of resources sent by the server and/or construct virtual resources on-the-fly.
+Linked Data _service processor_ is a non-transparent HTTP proxy application that provides added service to the user agent, such as custom RDF representations of origin server resources, pagination etc. It functions by transforming Linked Data request into Linked Data response. The transformation is achieved by a SPARQL service and a set of resource template rules.
 
-In principle, servers could also use resource templates, or clients implementing resource templates could function as servers, but this should be avoided as it violates the stateless server constraint [[REST](#ref-rest)].
+_Sitemap_ is an ontology containing OWL resource template rules.
 
 ## Resource templates
 
-_Resource template_ is a combination of templates of both components that define Linked Data resource:
-* URI reference, in the form of URI templates [[URITEMP](#ref-uri-templates)]
-* RDF description, in the form of SPARQL query templates [[SPIN](#ref-spin)]
+_Resource template_ defines a class of Linked Data resources. Resource template consists of two sub-templates:
+* URI template [[URITEMP](#ref-uri-templates)] that defines a class of resources which are identified by a matching URI
+* SPARQL query template [[SPIN](#ref-spin)] that defines a class of queries used to generate representations of said resources
 
-Resource templates allow configuration of RDF descriptions for a class of resources by linking a class of SPARQL queries that generate the descriptions to a class of URI references that identify the resources.
+URI templates are relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the relative request URI, which is obtained by relativizing Request-URI against the base URI of the server. The query string SHOULD be included, as it is significant in resource identification.
 
-URI templates are relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the relative request URI, which is obtained by relativizing Request-URI against the base URI of the server. The query string _is_ included, as it is significant in resource identification.
-
-SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it always represents the context resource, and its value is always bound to the absolute Request-URI.
+SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it always represents the context resource, and its value MUST always be bound to the absolute Request-URI.
 
 Resource templates SHOULD be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines a catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
 ```
