@@ -15,7 +15,7 @@ _External resource_ is a resource that is contained in the dataset of the server
 
 _RDF representation_ is representation of resource serialized using one of RDF media types.
 
-# 2 Server
+# 2 HTTP method definitions
 
 This document overrides standard HTTP semantics with minimal Linked Data semantics based on the RDF data model. Servers MUST conform to the HTTP specification [[HTTP](#ref-http)] and use its semantics and method definitions, unless otherwise specified in this section.
 
@@ -41,15 +41,23 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 2.2.4 The RDF entity included with the request MUST NOT include relative URIs. Request-URI has no significance in the merge operation. Clients can operate on operate on URIs relative to the Request-URI, but need to resolve them before the request.
 
-2.2.5 The request RDF entity may include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
+2.2.5 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
 
 2.2.5 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.3 PUT
 
-2.3.1 
+2.3.1 If the context resource exists, server MUST replace its description with the RDF request entity.
 
-2.3.2 The RDF entity included with the request MUST NOT include relative URIs. Request-URI has no significance in the merge operation. Clients can operate on operate on URIs relative to the Request-URI, but need to resolve them before the request.
+2.3.2 If the context resource does not exist, 
+
+2.3.3 If the entity included with the request does not use one of the supported RDF media types, server MUST return **406 Not Acceptable** response.
+
+2.3.4 If the entity included with the request is invalid in respect to its RDF media type, server MUST return **400 Bad Request** response.
+
+2.3.5 The RDF entity included with the request MUST NOT include relative URIs. Request-URI has no significance in the merge operation. Clients can operate on operate on URIs relative to the Request-URI, but need to resolve them before the request.
+
+2.6.6 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
 
 ## 2.4 DELETE
 
