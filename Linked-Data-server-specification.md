@@ -87,7 +87,7 @@ _Sitemap ontology_ is an ontology containing OWL resource template rules. Servic
 ## 4.1 Resource templates
 
 _Resource template_ defines a class of Linked Data resources. Resource template consists of two sub-templates:
-* URI template that defines a class of resources which are identified by a matching URI [[URITEMP](#ref-uri-templates)]
+* URI template that defines a class of resources which are identified by a matching URI [[JAXRS](#ref-jax-rs)]
 * SPARQL query template that defines a class of queries used to generate representations of said resources [[SPIN](#ref-spin)]
 
 URI templates MUST be relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the _relative Request-URI_, which is obtained by relativizing Request-URI against the base URI of the server. The query string SHOULD be included, as it is significant in resource identification. If there are several matching templates, the most specific one MUST be chosen using a priority algorithm [[JAX-RS](#rdf-jax-rs)].
@@ -200,6 +200,4 @@ the Design of Network-based Software Architectures</a></dd>
   <dd><a href="http://www.w3.org/TR/rdf-sparql-protocol/">SPARQL Protocol for RDF</a></dd>
   <dt><a id="ref-spin">[SPIN]</a></dt>
   <dd><a href="http://spinrdf.org/spin.html">SPIN - Modeling Vocabulary</a></dd>
-  <dt><a id="ref-uri-templates">[URITEMP]</a></dt>
-  <dd><a href="http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html">The @Path Annotation and URI Path Templates</a></dd>
 </dl>
