@@ -8,7 +8,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 * **Service** as defined by [[SPARQLDESC](#ref-sparql-desc)]
 * **RDF media type** as defined by [[MEDIATYPES](#ref-media-types)]
 
-_Context resource_ is a resource identified by Request-URI and contained in the dataset of the server. It may be non-existent, in case the dataset contains no resource identified by Request-URI.
+_Context resource_ is a resource identified by Request-URI. It may or may not exist in the dataset. In case the dataset contains no resource identified by Request-URI, the description of context resource is empty.
 
 _External resource_ is a resource that is contained in the dataset of the server but is defined by external authority, i.e. the host component of its URI reference is not equal to the host of the server. External resource will never be identified by Request-URI, i.e. the classes of context resources and external resources are disjoint on a given server. However, external resources on one server may be context resources on another server.
 
@@ -22,17 +22,17 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 ## 2.1 GET
 
-2.1.1 If context resource exists, server MUST return RDF representation of context resource description, using content negotiation to select the most appropriate one, and **200 OK** status code.
+2.1.1 If context resource exists in the dataset, server MUST return RDF representation of context resource description, using content negotiation to select the most appropriate one, and **200 OK** status code.
 
 2.1.2 If there are multiple matching variants of the representation, server MUST return **text/turtle** representation.
 
 2.1.3 The RDF representation MAY include relative URIs, which MUST be resolved against Request-URI as base URI.
 
-2.1.4 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
+2.1.4 If the context resource does not exist in the dataset (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.2 POST
 
-2.2.1 If context resource exists, server MUST append the RDF entity included with the request to the dataset by performing merge operation [[RDF](#ref-rdf)] and return **200 OK** response.
+2.2.1 If context resource exists in the dataset, server MUST append the RDF entity included with the request to the dataset by performing merge operation [[RDF](#ref-rdf)] and return **200 OK** response.
 
 2.2.2 If the entity included with the request does not use one of the supported RDF media types, server MUST return **406 Not Acceptable** response.
 
@@ -42,13 +42,13 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 2.2.5 The request RDF entity MAY include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
 
-2.2.5 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
+2.2.5 If the context resource does not exist in the dataset (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.3 PUT
 
-2.3.1 If the context resource exists, server MUST replace its description (by removing the current description from the dataset and appending the RDF entity included with the request to the dataset by performing merge operation [[RDF](#ref-rdf)]) and return **200 OK** response.
+2.3.1 If the context resource exists in the dataset, server MUST replace its description (by removing the current description from the dataset and appending the RDF entity included with the request to the dataset by performing merge operation [[RDF](#ref-rdf)]) and return **200 OK** response.
 
-2.3.2 If the context resource does not exist, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **201 Created** response.
+2.3.2 If the context resource does not exist in the dataset, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **201 Created** response.
 
 2.3.3 If the entity included with the request does not use one of the supported RDF media types, server MUST return **406 Not Acceptable** response.
 
@@ -60,9 +60,9 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 ## 2.4 DELETE
 
-2.4.1 If context resource exists, server MUST remove its description from the dataset and return **204 No Content** response.
+2.4.1 If context resource exists in the dataset, server MUST remove its description from the dataset and return **204 No Content** response.
 
-2.4.2 If context resource does not exist, server MUST return **404 Not Found** response.
+2.4.2 If context resource does not exist in the dataset (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.5 PATCH
 
@@ -78,19 +78,21 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 Linked Data _service processor_ is a non-transparent HTTP proxy application that extends functionality of Linked Data [server](#2-server) and provides added service to the user agent, such as custom RDF representations of origin server resources, pagination etc. It functions by transforming Linked Data request into Linked Data response. The transformation is achieved by a SPARQL service and a set of resource template rules.
 
-_Sitemap_ is an ontology containing OWL resource template rules.
+The transformation is initiated by a request as defined in HTTP method definitions. This section overrides the Linked Data server HTTP method semantics with minimal service processor semantics. Linked Data service processors MUST conform to the Linked Data server specification and use its semantics and method definitions, unless otherwise specified in this section.
 
-## Resource templates
+_Sitemap ontology_ is an ontology containing OWL resource template rules. Service processor MUST have only one active sitemap ontology.
+
+## 4.1 Resource templates
 
 _Resource template_ defines a class of Linked Data resources. Resource template consists of two sub-templates:
 * URI template that defines a class of resources which are identified by a matching URI [[URITEMP](#ref-uri-templates)]
 * SPARQL query template that defines a class of queries used to generate representations of said resources [[SPIN](#ref-spin)]
 
-URI templates are relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the relative request URI, which is obtained by relativizing Request-URI against the base URI of the server. The query string SHOULD be included, as it is significant in resource identification.
+URI templates MUST be relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the _relative Request-URI_, which is obtained by relativizing Request-URI against the base URI of the server. The query string SHOULD be included, as it is significant in resource identification. If there are several matching templates, the most specific one MUST be chosen using a priority algorithm [[JAX-RS](#rdf-jax-rs)].
 
-SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it represents the context resource, and its value MUST always be bound to the absolute Request-URI.
+SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it represents the context resource, and its value MUST always be bound to the absolute Request-URI. For the purposes of Linked Data serving, the query templates MUST only be `DESCRIBE` or `CONSTRUCT` templates.
 
-Resource templates SHOULD be defined in an ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines a catch-all class of Linked Data resources on the server, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
+Resource templates SHOULD be defined in a sitemap ontology using OWL class restrictions [[OWL](#ref-owl)], Linked Data API vocabulary [[LDA](#ref-linked-data-api)], and SPIN vocabulary [[SPIN](#ref-spin)]. The following example defines a catch-all class of Linked Data resources, as it defines a URI template matching all Request-URIs, and will result in the default `DESCRIBE` description of the resource:
 ```
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -114,13 +116,66 @@ Resource templates SHOULD be defined in an ontology using OWL class restrictions
         sp:text """DESCRIBE ?this"""^^xsd:string ] .
 ```
 
-## Processing model
+## 4.2 GET
+
+4.2.1 If relative Request-URI matches one or more URI templates in the sitemap ontology, the most specific one is chosen and related query template (attached to the same resource template) is used to generate a SPARQL query. The query is executed against the SPARQL service, and if the RDF result is not empty, processor MUST return it as the representation of context resource with **200 OK** status code.
+
+4.2.2 If the relative Request URI does not match any URI template in the sitemap ontology, processor MUST return **404 Not Found** response.
+
+4.2.3 If the RDF result of the query is empty, processor MUST return **404 Not Found** response.
+
+## Containers and pagination
+
+_Container_ is a resource which representation is paginated and served as multiple page resources by the processor. Containers MUST be explicitly identified in the sitemap ontology by specifying RDF type. Containers MUST redirect to the first page.
+
+Page resources MUST have their own resource templates in the sitemap ontology. Page description SHOULD include descriptions of the container and previous/next pages, as required by HATEOS [[REST](#ref-rest)].
+
+Page description SHOULD be obtained by dynamically setting `LIMIT` and `OFFSET` on the generated SPARQL query. Query templates SHOULD NOT include explicit `LIMIT` or `OFFSET` clauses.
+
+The following example shows a template of page resource:
+```
+# namespace prefixes not repeated
+
+:ResourcePageResource a owl:Class ,
+    [ a owl:Restriction ;
+        owl:onProperty lda:uriTemplate ;
+        owl:hasValue "/resources?limit={limit: [0-9]+}&offset={offset: [0-9]+}"
+    ] ;
+    spin:constraint [ a :DescribeResourcesTemplate ] .
+
+:DescribeResourcesTemplate a spin:Template ;
+    spin:body [  a       sp:Describe ;
+      sp:text """DESCRIBE ?subject WHERE {
+    {
+        SELECT ?subject
+        WHERE {
+            ?subject ?property ?object .
+        }
+    } .
+}"""^^xsd:string ] .
+```
+
+When processor will be transforming request with a relative Request-URI matching the above template such as `/resources?limit=0&offset=20`, it will execute the following SPARQL query:
+```
+DESCRIBE ?subject WHERE {
+    {
+        SELECT ?subject
+        WHERE {
+            ?subject ?property ?object .
+        }
+    } .
+  LIMIT 0
+  OFFSET 20
+}
+```
 
 # References
 
 <dl>
   <dt><a id="ref-http">[HTTP]</a></dt>
   <dd><a href="http://www.w3.org/Protocols/rfc2616/rfc2616.html">Hypertext Transfer Protocol -- HTTP/1.1</a></dd>
+  <dt><a id="ref-jax-rs">[JAXRS]</a></dt>
+  <dd><a href="http://jcp.org/aboutJava/communityprocess/final/jsr311/index.html">JSR-000311 JAX-RS: The Java API for RESTful Web Services</a></dd>
   <dt><a id="ref-linked-data">[LINKEDDATA]</a></dt>
   <dd><a href="http://www.w3.org/DesignIssues/LinkedData.html">Linked Data</a></dd>
   <dt><a id="ref-linked-data-api">[LDA]</a></dt>
