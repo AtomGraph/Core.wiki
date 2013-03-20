@@ -165,9 +165,9 @@ DESCRIBE ?subject WHERE {
         WHERE {
             ?subject ?property ?object .
         }
+        LIMIT 0
+        OFFSET 20
     } .
-  LIMIT 0
-  OFFSET 20
 }
 ```
 
