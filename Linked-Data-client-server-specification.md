@@ -5,6 +5,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 * **Client** and **Server** as defined by [[HTTP](#ref-http)]
 * **Request** as defined by [[HTTP](#ref-http)]
 * **Content negotiation** as defined by [[HTTP](#ref-http)]
+* **Entity** as defined by [[HTTP](#ref-http)]
 * **Request-URI** as defined by [[HTTP](#ref-http)]
 * **Resource** as defined by both [[RDF](#ref-rdf-sem)] and [[HTTP](#ref-http)]
 * **Description** of resource as defined by [[SPARQL](#ref-sparql)], often result of `DESCRIBE` query
@@ -14,7 +15,7 @@ This document describes the use of HTTP for accessing, updating, creating and de
 
 _Context resource_ is a resource identified by Request-URI and contained in the dataset of the server. It may be non-existent, in case the dataset contains no resource identified by Request-URI.
 
-_Internal resource_ is a resource that is defined by the authority of the server, i.e. the host component of its URI reference is equal to the host of the server. _External resource_ is a resource that is contained in the dataset of the server but is defined by external authority, i.e. the host component of its URI reference is not equal to the host of the server. External resource will never be identified by Request-URI.
+_External resource_ is a resource that is contained in the dataset of the server but is defined by external authority, i.e. the host component of its URI reference is not equal to the host of the server. External resource will never be identified by Request-URI, i.e. the classes of context resources and external resources are disjoint on a given server.
 
 _RDF representation_ is representation of resource serialized using one of RDF media types.
 
@@ -30,23 +31,29 @@ Server MUST have only one RDF dataset. At least one RDF media type MUST be suppo
 
 2.1.2 If there are multiple matching variants of the representation, server MUST return **text/turtle** representation.
 
-2.1.3 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
+2.1.3 The RDF representation MAY include relative URIs, which MUST be resolved against Request-URI as base URI.
+
+2.1.4 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.2 POST
 
-2.2.1 If context resource exists, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **200 OK** response. Request-URI has no significance in this operation.
+2.2.1 If context resource exists, server MUST append the RDF entity included with the request to the dataset by performing merge operation [RDF] and return **200 OK** response.
 
 2.2.2 If the entity included with the request does not use one of the supported RDF media types, server MUST return **406 Not Acceptable** response.
 
 2.2.3 If the entity included with the request is invalid in respect to its RDF media type, server MUST return **400 Bad Request** response.
 
-2.2.4 The request RDF entity may include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
+2.2.4 The RDF entity included with the request MUST NOT include relative URIs. Request-URI has no significance in the merge operation. Clients can operate on operate on URIs relative to the Request-URI, but need to resolve them before the request.
+
+2.2.5 The request RDF entity may include external RDF resources that will not be accessible by subsequent requests to the server. If such resources are not connected to any internal resources in the request entity, the server MAY choose to ignore them by excluding their descriptions from the request entity before performing the merge.
 
 2.2.5 If the context resource does not exist (its description is empty), server MUST return **404 Not Found** response.
 
 ## 2.3 PUT
 
 2.3.1 
+
+2.3.2 The RDF entity included with the request MUST NOT include relative URIs. Request-URI has no significance in the merge operation. Clients can operate on operate on URIs relative to the Request-URI, but need to resolve them before the request.
 
 ## 2.4 DELETE
 
