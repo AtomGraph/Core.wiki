@@ -30,6 +30,8 @@ Server MUST have only one dataset (but one dataset MAY have multiple servers). A
 
 2.1.4 If the context resource does not exist in the dataset (its description is empty), server MUST return **404 Not Found** response.
 
+2.1.5 Server MUST set `ETag` header value in each response. It MAY be computed using a hash function on the context resource description.
+
 ## 2.2 POST
 
 2.2.1 If context resource exists in the dataset, server MUST append the RDF entity included with the request to the dataset by performing merge operation [[RDF](#ref-rdf)] and return **200 OK** response.
