@@ -3,7 +3,7 @@ We're pleased to announce Graphity -- a fully extensible generic Linked Data pla
 Rationale
 =========
 
-Graphity started as [JAX-RS](http://jcp.org/en/jsr/detail?id=311) and [Jena](http://jena.apache.org/)-compatible framework, since there was a lack of RDF and Linked Data tools in PHP. It was created while developing http://heltnormalt.dk (one of the biggest online entertainment sites in Scandinavia and another successful Linked Data business case), later open-sourced and presented at the W3C Linked Enterprise Data Patterns workshop [LEDP](http://www.w3.org/2011/09/LinkedData/ledp2011_submission_1.pdf).
+Graphity started as [JAX-RS](http://jcp.org/en/jsr/deta´il?id=311) and [Jena](http://jena.apache.org/)-compatible framework, since there was a lack of RDF and Linked Data tools in PHP. It was created while developing http://heltnormalt.dk (one of the biggest online entertainment sites in Scandinavia and another successful Linked Data business case), later open-sourced and presented at the W3C Linked Enterprise Data Patterns workshop [LEDP](http://www.w3.org/2011/09/LinkedData/ledp2011_submission_1.pdf).
 
 Since then the development has moved to Java and focused on application components for building Linked Data consumer webapps. The LOD cloud is growing exponentially [LOD](http://richard.cyganiak.de/2007/10/lod/), which means publishing is not an issue anymore as we're entering LD consumption phase.
 
@@ -21,12 +21,12 @@ Usage
 =====
 
 The LDP code is open-source under GPL license an can be found on GitHub along with more documentation:
-https://github.com/Graphity/graphity-ldp
+https://github.com/Graphity/graphity-server
 
 This release bundles the core packages with a basic implementation of the [Linked Data Platform](http://www.w3.org/2012/ldp/charter.html). Download `.jar` to include Graphity in your project.
 
 At the same time we release Graphity Browser, which is a generic Linked Data browser built on Graphity LDP:
-https://github.com/Graphity/graphity-browser
+https://github.com/Graphity/graphity-client
 Download `.jar` to include Graphity Browser in your project, or `.war` to run it as a standalone webapp.
 
 Browser demo can be seen here (note: _the server is not production-grade_):
@@ -48,7 +48,7 @@ Call for collaboration
 ======================
 
 Feedback is greatly appreciated. Bugs and feature/improvement suggestions can be filed here:
-https://github.com/Graphity/graphity-ldp/issues
+https://github.com/Graphity/graphity-server/issues
 
 We can also be found on Twitter:
 https://twitter.com/graphityhq
