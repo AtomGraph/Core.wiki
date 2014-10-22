@@ -5,6 +5,13 @@ Graphity Server is configured in [web.xml](../blob/master/src/main/webapp/WEB-IN
             <param-value>http://graphity.dydra.com/graphity/server/sparql</param-value>
         </context-param>
 
+All context parameters can be [overridden in the servlet container](http://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Defining_a_context) by using `<Context>` descriptor:
+
+        <Context antiJARLocking="true" path="/graphity-server">
+            <Parameter name="http://www.w3.org/ns/sparql-service-description#endpoint" value="http://graphity.dydra.com/graphity/server/sparql" override="false"/>
+        </Context>
+
+
 Currently supported parameters
 ------------------------------
 
