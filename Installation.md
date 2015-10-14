@@ -2,7 +2,8 @@ Graphity Core is a [Maven Web application](http://maven.apache.org/guides/mini/g
 It requires [Java 1.7](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (due to the improvements in the [Locale](http://docs.oracle.com/javase/7/docs/api/java/util/Locale.html) class).
 
 To install Graphity Core:
-* for a stable version, find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/core/)
+* for a stable version
+  * find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/core/)
 * for a `SNAPSHOT` version
   * checkout the source code
   * build it as `jar` using Maven
