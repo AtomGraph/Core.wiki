@@ -1,4 +1,4 @@
-AtomGraph core is meant to be used as a base library for Linked Data Web applications. Follow these simple steps to get started:
+AtomGraph Core is meant to be used as a base library for Linked Data Web applications. Follow these simple steps to get started:
 * create a new Maven Web application
 * add Core as dependency
 * extend one of the `Resource` base class implementations, for example [`ResourceBase`](../blob/master/src/main/java/org/graphity/core/model/impl/ResourceBase.java) - it will serve as the root JAX-RS resource
