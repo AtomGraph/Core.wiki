@@ -1,15 +1,9 @@
-Graphity Server is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<context-param>`, for example:
+AtomGraph Core is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<init-param>`, for example:
 
-        <context-param>
+        <init-param>
             <param-name>http://www.w3.org/ns/sparql-service-description#endpoint</param-name>
             <param-value>http://graphity.dydra.com/graphity/server/sparql</param-value>
-        </context-param>
-
-All context parameters can be [overridden in the servlet container](http://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Defining_a_context) by using `<Context>` descriptor:
-
-        <Context antiJARLocking="true" path="/graphity-server">
-            <Parameter name="http://www.w3.org/ns/sparql-service-description#endpoint" value="http://graphity.dydra.com/graphity/server/sparql" override="false"/>
-        </Context>
+        </init-param>
 
 
 Currently supported parameters
@@ -31,5 +25,5 @@ e.g. <samp><a href="http://localhost:8080/service">http://localhost:8080/service
   <dt><samp>http://graphity.org/gs#cacheControl</samp></dt>
   <dd>Value of <samp>Cache-Control</samp> response header for all responses</dd>
   <dt><samp>http://graphity.org/gs#resultLimit</samp></dt>
-  <dd><samp>LIMIT</samp> value Graphity sets on <samp>SELECT</samp> queries executed against the local SPARQL endpoint, in order to limit the number of results</dd>
+  <dd><samp>LIMIT</samp> value set on <samp>SELECT</samp> queries executed against the local SPARQL endpoint, in order to limit the number of results</dd>
 </dl>
