@@ -1,1 +1,1 @@
-Welcome to the graphity-ldp wiki!
+Welcome to the atomgraph-core wiki!
