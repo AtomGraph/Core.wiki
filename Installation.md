@@ -3,7 +3,7 @@ It requires [Java 1.7](http://www.oracle.com/technetwork/java/javase/downloads/i
 
 To install AtomGraph Core:
 * for a stable version
-  * find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/core/)
+  * find [the latest one on Maven](http://mvnrepository.com/artifact/com.atomgraph/core/)
 * for a `SNAPSHOT` version
   * checkout the source code
   * build it as `jar` using Maven
@@ -11,9 +11,9 @@ To install AtomGraph Core:
 
         <dependencies>
             <dependency>
-                <groupId>org.graphity</groupId>
+                <groupId>com.atomgraph</groupId>
                 <artifactId>core</artifactId>
-                <version>1.1.3</version>
+                <version>2.0.0</version>
             </dependency>
         </dependencies>
 
